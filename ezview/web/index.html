@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EzView</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Ccircle cx='4' cy='4' r='3.5' fill='%2324a35a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>EzView</h1>
+    <p id="saludo" hidden><span id="nombre"></span> <button id="salir" class="enlace">Salir</button></p>
+  </header>
+
+  <main id="acceso" hidden>
+    <h2 id="acceso-titulo">Entrar</h2>
+    <form id="acceso-form">
+      <label id="campo-nombre" hidden>Nombre <input name="nombre" maxlength="60" autocomplete="name"></label>
+      <label>Correo <input name="correo" type="email" maxlength="120" required autocomplete="email"></label>
+      <label>Contraseña <input name="clave" type="password" maxlength="128" required autocomplete="current-password">
+        <small id="ayuda-clave" hidden>Al menos 10 caracteres.</small></label>
+      <p class="error" id="acceso-error" role="alert"></p>
+      <button id="acceso-boton">Entrar</button>
+    </form>
+    <button id="cambiar-modo" class="enlace">Crear una cuenta</button>
+  </main>
+
+  <main id="panel" hidden>
+    <section id="camara" aria-labelledby="t-camara">
+      <h2 id="t-camara">Cámara</h2>
+      <div id="visor">
+        <video id="video" playsinline muted></video>
+        <canvas id="esqueleto" aria-hidden="true"></canvas>
+        <p id="visor-texto">Ponte de lado, con el brazo, el hombro y la cadera a la vista. El video se analiza aquí y no se envía a ningún sitio.</p>
+      </div>
+      <dl id="medidas">
+        <div><dt>Repeticiones</dt><dd id="repeticiones">0</dd></div>
+        <div><dt>Ángulo del codo</dt><dd id="angulo">–</dd></div>
+        <div><dt>Última repetición</dt><dd id="puntaje">–</dd></div>
+      </dl>
+      <p id="consejo" role="status"></p>
+      <div class="acciones">
+        <button id="empezar">Empezar serie</button>
+        <label class="opcion"><input type="checkbox" id="voz" checked> Consejos por voz</label>
+      </div>
+    </section>
+
+    <section id="pulsera" aria-labelledby="t-pulsera">
+      <h2 id="t-pulsera">Pulsera</h2>
+      <div id="semaforo" data-color="apagado">
+        <span id="luz" aria-hidden="true"></span>
+        <p id="estado" role="status">Sin pulsera</p>
+      </div>
+      <figure id="grafico-caja" hidden>
+        <figcaption>Velocidad de giro, últimos 20 segundos. <span class="marca" aria-hidden="true"></span> Límite: 150 °/s</figcaption>
+        <svg id="grafico" viewBox="0 0 400 150" role="img" aria-label="Velocidad de giro de la pulsera">
+          <line class="limite" x1="0" x2="400" y1="60" y2="60"></line>
+          <line class="base" x1="0" x2="400" y1="149" y2="149"></line>
+          <polyline id="linea" points=""></polyline>
+        </svg>
+      </figure>
+      <ul id="pulseras"></ul>
+      <form id="nueva-pulsera">
+        <label>Agregar una pulsera <input name="nombre" maxlength="60" required placeholder="Muñeca derecha"></label>
+        <button>Agregar</button>
+      </form>
+      <div id="clave-caja" hidden>
+        <p>Copia esta clave en <code>pulsera/config.py</code>. No se vuelve a mostrar.</p>
+        <code id="clave-nueva"></code>
+      </div>
+    </section>
+
+    <section id="historial" aria-labelledby="t-historial">
+      <h2 id="t-historial">Tus series</h2>
+      <p id="sin-series">Todavía no guardaste ninguna serie.</p>
+      <table id="series" hidden>
+        <thead><tr><th>Fecha</th><th>Brazo</th><th>Repeticiones</th><th>Recorrido</th><th>Puntaje</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+  <p id="aviso" role="alert" hidden></p>
+</body>
+</html>

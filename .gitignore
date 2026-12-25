@@ -1,0 +1,12 @@
+# Claves y red de la pulsera
+pulsera/config.py
+.env
+
+# Datos de las personas
+datos/
+*.db
+*.db-*
+
+.venv/
+__pycache__/
+.pytest_cache/
