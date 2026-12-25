@@ -8,7 +8,7 @@ Un entrenador para el curl de bíceps. Un brazalete con sensores te avisa con un
 
 ## Estado
 
-Es un proyecto universitario de mayo de 2025, pensado como complemento de [EzTo](https://github.com/ChristianMendozaa/ezto), un sistema de gestión de gimnasios que hice en equipo con [Christian Mendoza](https://github.com/ChristianMendozaa), [Jhulianna Tarqui](https://github.com/Jhuly1215), [Santiago Machicado](https://github.com/SantiagoMachicado) y [Jordan](https://github.com/JordanML28). El prototipo físico es el de las fotos.
+Es un proyecto universitario de mayo de 2025, hecho con [Christian Mendoza](https://github.com/ChristianMendozaa) y [Jhulianna Tarqui](https://github.com/Jhuly1215). Lo pensamos como complemento de [EzTo](https://github.com/ChristianMendozaa/ezto), un sistema de gestión de gimnasios. El prototipo físico es el de las fotos.
 
 En diciembre de 2026 lo retomé. Se agregó:
 
