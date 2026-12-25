@@ -123,4 +123,4 @@ node --test tests/curl.test.mjs
 
 ## Contacto
 
-César Vera · [LinkedIn](https://www.linkedin.com/in/cesar-mateo-vera) · cesar.vera.andrade@gmail.com
+Cesar Vera: [LinkedIn](https://www.linkedin.com/in/cesar-mateo-vera) o [cesar.vera.andrade@gmail.com](mailto:cesar.vera.andrade@gmail.com).
